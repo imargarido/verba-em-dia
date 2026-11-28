@@ -8,6 +8,7 @@ import { listarPerfis } from '../../lib/dados'
 import { brl, data } from '../../lib/formato'
 import type { Adiantamento, Cliente, Job, Perfil } from '../../lib/tipos'
 import { Campo, Carregando, Modal, Titulo } from '../../components/ui'
+import { confirmar } from '../../components/Confirmar'
 
 const VAZIO = { numero: '', nome: '', cliente_id: '', data_inicio: '', data_fim: '', centro_custo: '' }
 
@@ -105,7 +106,7 @@ export default function JobForm() {
   }
 
   async function excluirAdiantamento(a: Adiantamento) {
-    if (!confirm(`Excluir o adiantamento de ${brl(a.valor)}? A prestação de contas ligada a ele, com todas as despesas, também será excluída.`)) return
+    if (!(await confirmar(`Excluir o adiantamento de ${brl(a.valor)}? A prestação de contas ligada a ele, com todas as despesas, também será excluída.`, { botao: 'Excluir', perigo: true }))) return
     const { error } = await supabase.from('adiantamentos').delete().eq('id', a.id)
     if (error) return toast.error(error.message)
     setAdiantamentos(adiantamentos.filter((x) => x.id !== a.id))

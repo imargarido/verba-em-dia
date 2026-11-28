@@ -4,6 +4,7 @@ import { Download } from 'lucide-react'
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { toast } from 'sonner'
 import { supabase, ok } from '../../lib/supabase'
+import { baixar } from '../../lib/baixar'
 import { useAuth } from '../../lib/auth'
 import { listarCategorias, listarPerfis } from '../../lib/dados'
 import { brl, data } from '../../lib/formato'
@@ -79,9 +80,7 @@ export default function Relatorios() {
       }
       ws.autoFilter = { from: 'A1', to: 'O1' }
       const buf = await wb.xlsx.writeBuffer()
-      const a = document.createElement('a')
-      a.href = URL.createObjectURL(new Blob([buf]))
-      a.download = `Consolidado_${job.numero.replace(/[^\w-]+/g, '_')}.xlsx`; a.click()
+      await baixar(new Blob([buf]), `Consolidado_${job.numero.replace(/[^\w-]+/g, '_')}.xlsx`)
     } catch (e) { toast.error((e as Error).message) }
   }
 
@@ -109,8 +108,8 @@ export default function Relatorios() {
       {job && prests && (
         <>
           <div className="mb-5 grid grid-cols-3 gap-3">
-            {[['Total de despesas', total], ['Adiantado', adiantado], ['Saldo', total - adiantado]].map(([r, v]) => (
-              <div key={r as string} className="cartao p-4"><p className="text-xs text-slate-500 sm:text-sm">{r}</p><p className="text-lg font-bold sm:text-xl">{brl(v as number)}</p></div>
+            {[['Despesas', total], ['Adiantado', adiantado], [total - adiantado >= 0 ? 'A reembolsar' : 'A devolver', Math.abs(total - adiantado)]].map(([r, v]) => (
+              <div key={r as string} className="cartao p-3 sm:p-4"><p className="text-xs text-slate-500 sm:text-sm">{r}</p><p className="text-sm font-bold sm:text-xl">{brl(v as number)}</p></div>
             ))}
           </div>
           <div className="cartao mb-5 p-4">

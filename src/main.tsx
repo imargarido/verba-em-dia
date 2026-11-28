@@ -1,18 +1,23 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, HashRouter } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import App from './App'
+import { ConfirmarHost } from './components/Confirmar'
 import { AuthProvider } from './lib/auth'
+import { modoDemo } from './lib/supabase'
 import './index.css'
+
+const Roteador = modoDemo ? HashRouter : BrowserRouter
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <Roteador>
       <AuthProvider>
         <App />
+        <ConfirmarHost />
         <Toaster richColors position="top-center" />
       </AuthProvider>
-    </BrowserRouter>
+    </Roteador>
   </React.StrictMode>,
 )

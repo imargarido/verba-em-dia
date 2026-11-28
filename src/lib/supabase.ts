@@ -1,10 +1,15 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { clienteDemo } from './demo/cliente'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string
 
-export const configurado = Boolean(url && key)
-export const supabase = createClient(url || 'http://localhost', key || 'sem-chave')
+/** Versão de teste: sem banco, dados guardados no navegador */
+export const modoDemo = import.meta.env.VITE_DEMO === '1'
+export const configurado = modoDemo || Boolean(url && key)
+export const supabase: SupabaseClient = modoDemo
+  ? (clienteDemo as unknown as SupabaseClient)
+  : createClient(url || 'http://localhost', key || 'sem-chave')
 
 /** Lança erro amigável se a chamada ao Supabase falhou */
 export function ok<T>(res: { data: T; error: { message: string } | null }): T {

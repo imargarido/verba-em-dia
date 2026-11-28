@@ -9,6 +9,7 @@ import { data } from '../../lib/formato'
 import type { Despesa } from '../../lib/tipos'
 import { BotoesExportar, CabecalhoPrestacao, DetalhesDespesa, ResumoValores, categoriasDaPrestacao, usePrestacao } from '../../components/PrestacaoComum'
 import { Carregando, Modal, Vazio } from '../../components/ui'
+import { confirmar } from '../../components/Confirmar'
 
 interface Evento { id: number; acao: string; detalhe: string | null; criado_em: string; perfis: { nome: string } | null }
 const NOME_ACAO: Record<string, string> = { enviada: 'Enviada pelo produtor', aprovada: 'Aprovada', reprovada: 'Reprovada', reaberta: 'Reaberta' }
@@ -65,7 +66,7 @@ export default function Validar() {
     toast.success('Comentário salvo')
   }
   async function aprovar() {
-    if (!confirm('Aprovar esta prestação de contas?')) return
+    if (!(await confirmar('Aprovar esta prestação de contas?', { botao: 'Aprovar' }))) return
     const { error } = await supabase.rpc('aprovar_prestacao', { p_id: p!.prest.id })
     if (error) return toast.error(traduzirErro(error.message))
     notificar(p!.prest.id, 'aprovada')
@@ -80,7 +81,7 @@ export default function Validar() {
     setReprovar(false); setMotivo(''); recarregar(); carregarEventos()
   }
   async function reabrir() {
-    if (!confirm('Reabrir esta prestação? Ela volta para rascunho e o produtor poderá editar.')) return
+    if (!(await confirmar('Reabrir esta prestação? Ela volta para rascunho e o produtor poderá editar.', { botao: 'Reabrir' }))) return
     const { error } = await supabase.rpc('reabrir_prestacao', { p_id: p!.prest.id })
     if (error) return toast.error(traduzirErro(error.message))
     toast.success('Prestação reaberta'); recarregar(); carregarEventos()

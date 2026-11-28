@@ -3,6 +3,7 @@ import autoTable from 'jspdf-autotable'
 import ExcelJS from 'exceljs'
 import JSZip from 'jszip'
 import { supabase } from './supabase'
+import { baixar } from './baixar'
 import { brl, data, periodo } from './formato'
 import type { Despesa } from './tipos'
 import type { PacotePrestacao } from './calculos'
@@ -11,12 +12,6 @@ import { agruparPorCategoria, totais } from './calculos'
 
 export type { PacotePrestacao } from './calculos'
 
-function baixar(blob: Blob, nome: string) {
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url; a.download = nome; a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 2000)
-}
 
 const limpar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_')
 const nomeBase = (p: PacotePrestacao) => `Prestacao_${limpar(p.job.numero)}_${limpar(p.produtor.nome)}`
@@ -142,7 +137,7 @@ export async function exportarPDF(p: PacotePrestacao) {
     doc.setPage(i); doc.setFontSize(7); doc.setTextColor(150)
     doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')} · Verba em Dia · página ${i}/${paginas}`, 14, 292)
   }
-  doc.save(`${nomeBase(p)}.pdf`)
+  await baixar(doc.output('blob'), `${nomeBase(p)}.pdf`)
 }
 
 export async function exportarExcel(p: PacotePrestacao) {
@@ -178,7 +173,7 @@ export async function exportarExcel(p: PacotePrestacao) {
     const r = ws.addRow(['', '', '', '', '', rot, v]); r.font = { bold: true }; r.getCell(7).numFmt = '"R$" #,##0.00'
   }
   const buf = await wb.xlsx.writeBuffer()
-  baixar(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${nomeBase(p)}.xlsx`)
+  await baixar(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${nomeBase(p)}.xlsx`)
 }
 
 /** ZIP com os comprovantes, em pastas por categoria, nome padronizado */
@@ -200,6 +195,6 @@ export async function exportarZip(p: PacotePrestacao): Promise<number> {
   }
   if (!n) return 0
   const conteudo = await zip.generateAsync({ type: 'blob' })
-  baixar(conteudo, `PC_${limpar(p.job.numero)}_${limpar(p.produtor.nome)}_${new Date().toISOString().slice(0, 10)}.zip`)
+  await baixar(conteudo, `PC_${limpar(p.job.numero)}_${limpar(p.produtor.nome)}_${new Date().toISOString().slice(0, 10)}.zip`)
   return n
 }

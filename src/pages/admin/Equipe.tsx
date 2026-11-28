@@ -7,6 +7,7 @@ import { listarPerfis } from '../../lib/dados'
 import type { Papel, Perfil } from '../../lib/tipos'
 import { NOME_PAPEL } from '../../lib/tipos'
 import { Campo, Carregando, Modal, Titulo, Vazio } from '../../components/ui'
+import { confirmar } from '../../components/Confirmar'
 
 interface FormUsuario { id?: string; nome: string; email: string; telefone: string; papel: Papel; senha: string }
 const VAZIO: FormUsuario = { nome: '', email: '', telefone: '', papel: 'produtor', senha: '' }
@@ -47,7 +48,7 @@ export default function Equipe() {
   }
 
   async function alternarAtivo(u: Perfil) {
-    if (u.ativo && !confirm(`Desativar ${u.nome}? A pessoa não conseguirá mais entrar. O histórico é mantido.`)) return
+    if (u.ativo && !(await confirmar(`Desativar ${u.nome}? A pessoa não conseguirá mais entrar. O histórico é mantido.`, { botao: 'Desativar', perigo: true }))) return
     try { await chamar({ acao: u.ativo ? 'desativar' : 'reativar', user_id: u.id }); toast.success(u.ativo ? 'Usuário desativado' : 'Usuário reativado'); carregar() }
     catch (e) { toast.error((e as Error).message) }
   }

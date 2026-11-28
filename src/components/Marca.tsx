@@ -3,7 +3,7 @@ import { useAuth } from '../lib/auth'
 export function LogoProduto({ claro = false }: { claro?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2 font-bold tracking-tight">
-      <img src="/icone.svg" alt="" className="h-7 w-7" />
+      <svg viewBox="0 0 64 64" className="h-7 w-7" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f766e" /><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg>
       <span className={claro ? 'text-white' : 'text-slate-900'}>Verba em Dia</span>
     </span>
   )

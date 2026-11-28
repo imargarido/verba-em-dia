@@ -8,6 +8,7 @@ import type { Despesa } from '../../lib/tipos'
 import { DespesaForm } from '../../components/DespesaForm'
 import { BotoesExportar, CabecalhoPrestacao, DetalhesDespesa, ResumoValores, categoriasDaPrestacao, usePrestacao } from '../../components/PrestacaoComum'
 import { Carregando, Modal, Vazio } from '../../components/ui'
+import { confirmar } from '../../components/Confirmar'
 
 export default function PrestacaoProdutor() {
   const { id } = useParams()
@@ -25,7 +26,7 @@ export default function PrestacaoProdutor() {
   const cats = categoriasDaPrestacao(p.categorias, p.despesas)
 
   async function excluir(d: Despesa) {
-    if (!confirm(`Excluir "${d.descritivo}"?`)) return
+    if (!(await confirmar(`Excluir "${d.descritivo}"?`, { botao: 'Excluir', perigo: true }))) return
     const { error } = await supabase.from('despesas').delete().eq('id', d.id)
     if (error) return toast.error(traduzirErro(error.message))
     if (d.anexo_path) await supabase.storage.from('comprovantes').remove([d.anexo_path])
@@ -35,7 +36,7 @@ export default function PrestacaoProdutor() {
   async function enviar() {
     if (!p) return
     if (!p.despesas.length) return toast.error('Adicione pelo menos uma despesa')
-    if (!confirm('Enviar a prestação para validação? Depois de enviada, você só poderá editar se ela for reprovada.')) return
+    if (!(await confirmar('Enviar a prestação para validação? Depois de enviada, você só poderá editar se ela for reprovada.', { botao: 'Enviar' }))) return
     setEnviando(true)
     const { error } = await supabase.rpc('enviar_prestacao', { p_id: p.prest.id })
     setEnviando(false)

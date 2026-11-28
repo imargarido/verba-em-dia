@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { FileSpreadsheet, FileText, FolderDown } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '../lib/auth'
+import { baixar } from '../lib/baixar'
 import { carregarPrestacao, listarCategorias, linksAnexos } from '../lib/dados'
 import { totais, type PacotePrestacao } from '../lib/calculos'
 const exp = () => import('../lib/exportar')
@@ -112,7 +113,11 @@ export function DetalhesDespesa({ d, link, onVerImagem }: { d: Despesa; link?: s
         {d.num_pessoas != null && <p className="text-slate-500">{d.num_pessoas} pessoa(s) · {brl(Number(d.valor) / d.num_pessoas)}/pessoa</p>}
         {d.justificativa && <p className="text-amber-700">Justificativa: {d.justificativa}</p>}
         {d.justificativa_sem_anexo && <p className="text-amber-700">Sem comprovante: {d.justificativa_sem_anexo}</p>}
-        {link && !imagem && <a href={link} target="_blank" rel="noreferrer" className="text-marca underline">{d.anexo_nome || 'Ver comprovante'}</a>}
+        {link && !imagem && (
+          <button className="text-marca underline" onClick={async () => {
+            try { await baixar(await (await fetch(link)).blob(), d.anexo_nome || 'comprovante.pdf') } catch (e) { toast.error((e as Error).message) }
+          }}>{d.anexo_nome || 'Baixar comprovante'}</button>
+        )}
       </div>
     </div>
   )
