@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca: var(--cor-marca, #0f766e);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body { @apply bg-slate-50 text-slate-900 antialiased; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-primario { @apply btn bg-marca text-white hover:brightness-110; }
+@utility btn-secundario { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+@utility btn-perigo { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility btn-fantasma { @apply btn text-slate-600 hover:bg-slate-100; }
+@utility btn-pequeno { @apply px-2.5 py-1.5 text-xs; }
+@utility campo { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-marca focus:ring-2 focus:ring-marca/20; }
+@utility rotulo { @apply mb-1 block text-sm font-medium text-slate-700; }
+@utility cartao { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
