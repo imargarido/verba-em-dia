@@ -16,6 +16,9 @@ export type { PacotePrestacao } from './calculos'
 const limpar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_')
 const nomeBase = (p: PacotePrestacao) => `Prestacao_${limpar(p.job.numero)}_${limpar(p.produtor.nome)}`
 
+/** true quando a cor é clara o bastante para pedir texto escuro por cima */
+export function corEhClara([r, g, b]: [number, number, number]) { return 0.299 * r + 0.587 * g + 0.114 * b > 150 }
+
 function hexParaRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '')
   const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16)
@@ -43,7 +46,7 @@ async function urlsAssinadas(despesas: Despesa[]) {
 
 export async function exportarPDF(p: PacotePrestacao) {
   const doc = new jsPDF()
-  const cor = hexParaRgb(p.empresa.cor_primaria || '#0f766e')
+  const cor = hexParaRgb(p.empresa.cor_primaria || '#8db5f2')
   let y = 16
   if (p.empresa.logo_url) {
     const logo = await carregarImagem(p.empresa.logo_url)
@@ -86,7 +89,7 @@ export async function exportarPDF(p: PacotePrestacao) {
     head: [['Data', 'Descritivo', 'NF/Recibo', 'Anexo', 'Valor']],
     body: corpo,
     theme: 'grid',
-    headStyles: { fillColor: cor },
+    headStyles: { fillColor: cor, textColor: corEhClara(cor) ? 20 : 255 },
     styles: { fontSize: 8, cellPadding: 2 },
     columnStyles: { 0: { cellWidth: 20 }, 2: { cellWidth: 24 }, 3: { cellWidth: 14 }, 4: { cellWidth: 26, halign: 'right' } },
   })
@@ -157,8 +160,8 @@ export async function exportarExcel(p: PacotePrestacao) {
   cab.forEach((l) => ws.addRow(l))
   ws.getRow(1).font = { bold: true, size: 14 }
   const h = ws.addRow(['Categoria', 'Data', 'Descritivo', 'NF/Recibo', 'Planilha/Linha', 'Anexo', 'Valor'])
-  h.font = { bold: true, color: { argb: 'FFFFFFFF' } }
-  h.eachCell((c) => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + (p.empresa.cor_primaria || '#0f766e').replace('#', '').toUpperCase() } } })
+  h.font = { bold: true, color: { argb: corEhClara(hexParaRgb(p.empresa.cor_primaria || '#8db5f2')) ? 'FF141414' : 'FFFFFFFF' } }
+  h.eachCell((c) => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + (p.empresa.cor_primaria || '#8db5f2').replace('#', '').toUpperCase() } } })
   for (const g of agruparPorCategoria(p)) {
     g.itens.forEach((d) => {
       const r = ws.addRow([g.categoria.nome, data(d.data), d.descritivo + (d.km ? ` (${d.origem} → ${d.destino}, ${d.km} km)` : ''),

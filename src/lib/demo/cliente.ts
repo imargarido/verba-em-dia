@@ -14,6 +14,8 @@ let banco: BancoDemo
 let sessaoUid: string | null = null
 const pronto: Promise<void> = (async () => {
   banco = (await ler<BancoDemo>('banco')) || criarBancoExemplo()
+  // cor antiga (verde) dos exemplos troca para o novo azul pastel
+  for (const e of banco.empresas) if (e.cor_primaria === '#0f766e') e.cor_primaria = '#8db5f2'
   sessaoUid = (await ler<string>('sessao')) || null
   if (sessaoUid && !banco.usuarios.some((u) => u.id === sessaoUid)) sessaoUid = null
 })()
@@ -268,7 +270,7 @@ async function rpc(nome: string, a: Record<string, unknown> = {}): Promise<Res> 
       if (banco.perfis.some((p) => p.id === sessaoUid)) return erro('Este usuário já pertence a uma empresa')
       const id = novoId()
       const email = banco.usuarios.find((u) => u.id === sessaoUid)!.email
-      banco.empresas.push({ id, nome: a.p_nome_empresa, documento: null, logo_url: null, cor_primaria: '#0f766e', limite_pessoa_alimentacao: 40, consumo_litros_km: 0.29, preco_litro: 4.79, valor_fixo_km: null, max_adiantamentos: 6, exigir_comprovante: true, ativo: true, plano: 'teste', criado_em: agora() })
+      banco.empresas.push({ id, nome: a.p_nome_empresa, documento: null, logo_url: null, cor_primaria: '#8db5f2', limite_pessoa_alimentacao: 40, consumo_litros_km: 0.29, preco_litro: 4.79, valor_fixo_km: null, max_adiantamentos: 6, exigir_comprovante: true, ativo: true, plano: 'teste', criado_em: agora() })
       banco.perfis.push({ id: sessaoUid, empresa_id: id, nome: a.p_nome_usuario, email, telefone: a.p_telefone || null, papel: 'admin', ativo: true, criado_em: agora() })
       ;[['Alimentação', 'alimentacao'], ['Transporte', 'valor'], ['Combustível', 'km'], ['Despesas Gerais', 'valor']].forEach(([n, tp], i) =>
         banco.categorias.push({ id: novoId(), empresa_id: id, nome: n, tipo: tp, ordem: i + 1, ativo: true }))

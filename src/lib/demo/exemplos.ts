@@ -64,7 +64,7 @@ export function criarBancoExemplo(): BancoDemo {
     ],
     plataforma_admins: [{ user_id: U.admin }],
     empresas: [{
-      id: E, nome: 'Produtora Exemplo', documento: null, logo_url: null, cor_primaria: '#0f766e',
+      id: E, nome: 'Produtora Exemplo', documento: null, logo_url: null, cor_primaria: '#8db5f2',
       limite_pessoa_alimentacao: 40, consumo_litros_km: 0.1, preco_litro: 6.29, valor_fixo_km: null,
       max_adiantamentos: 6, exigir_comprovante: true, ativo: true, plano: 'teste', criado_em: quando(60),
     }],

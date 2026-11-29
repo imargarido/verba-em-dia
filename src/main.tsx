@@ -16,7 +16,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <AuthProvider>
         <App />
         <ConfirmarHost />
-        <Toaster richColors position="top-center" />
+        <Toaster theme="dark" richColors position="top-center" />
       </AuthProvider>
     </Roteador>
   </React.StrictMode>,

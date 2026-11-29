@@ -15,7 +15,7 @@ import { BotoesExportar } from '../../components/PrestacaoComum'
 import { Carregando, SeloStatus, Titulo, Vazio } from '../../components/ui'
 
 type PrestCompleta = Prestacao & { despesas: Despesa[]; adiantamentos: Adiantamento | null }
-const CORES = ['#0f766e', '#2563eb', '#d97706', '#7c3aed', '#db2777', '#059669', '#dc2626', '#475569']
+const CORES = ['#8db5f2', '#e4e4e7', '#5b7fb8', '#a1a1aa', '#c7d9f7', '#71717a', '#3f5f94', '#52525b']
 
 export default function Relatorios() {
   const { empresa } = useAuth()
@@ -121,17 +121,17 @@ export default function Relatorios() {
               <div className="grid gap-4 md:grid-cols-2">
                 <ResponsiveContainer width="100%" height={240}>
                   <PieChart>
-                    <Pie data={porCategoria} dataKey="value" nameKey="name" outerRadius={85} label={({ name, percent }) => `${name} ${((percent || 0) * 100).toFixed(0)}%`}>
+                    <Pie data={porCategoria} stroke="#151518" dataKey="value" nameKey="name" outerRadius={85} label={({ name, percent }) => `${name} ${((percent || 0) * 100).toFixed(0)}%`}>
                       {porCategoria.map((x) => <Cell key={x.name} fill={x.color} />)}
                     </Pie>
-                    <Tooltip formatter={(v) => brl(Number(v))} />
+                    <Tooltip formatter={(v) => brl(Number(v))} contentStyle={{ background: "#1d1d21", border: "1px solid #3a3a40", borderRadius: 8, color: "#f7f7f8" }} itemStyle={{ color: "#f7f7f8" }} cursor={{ fill: "rgba(141,181,242,0.08)" }} />
                   </PieChart>
                 </ResponsiveContainer>
                 <ResponsiveContainer width="100%" height={240}>
                   <BarChart data={porCategoria}>
-                    <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} width={60} />
-                    <Tooltip formatter={(v) => brl(Number(v))} />
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#9b9ba4" }} />
+                    <YAxis tick={{ fontSize: 11, fill: "#9b9ba4" }} width={60} />
+                    <Tooltip formatter={(v) => brl(Number(v))} contentStyle={{ background: "#1d1d21", border: "1px solid #3a3a40", borderRadius: 8, color: "#f7f7f8" }} itemStyle={{ color: "#f7f7f8" }} cursor={{ fill: "rgba(141,181,242,0.08)" }} />
                     <Bar dataKey="value" name="Valor" radius={[6, 6, 0, 0]}>{porCategoria.map((x) => <Cell key={x.name} fill={x.color} />)}</Bar>
                   </BarChart>
                 </ResponsiveContainer>

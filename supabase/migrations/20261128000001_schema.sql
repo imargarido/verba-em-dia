@@ -20,7 +20,7 @@ create table empresas (
   nome text not null,
   documento text,                         -- CNPJ (opcional)
   logo_url text,
-  cor_primaria text not null default '#0f766e',
+  cor_primaria text not null default '#8db5f2',
   -- Regras configuráveis
   limite_pessoa_alimentacao numeric(12,2) default 40,  -- null = sem limite
   consumo_litros_km numeric(8,4) not null default 0.29,

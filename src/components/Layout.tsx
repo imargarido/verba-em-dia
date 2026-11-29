@@ -17,7 +17,7 @@ export function Layout({ menu }: { menu: ItemMenu[] }) {
   return (
     <div className="min-h-screen">
       {modoDemo && (
-        <div className="bg-amber-100 px-4 py-1.5 text-center text-xs text-amber-900">
+        <div className="border-b border-slate-200 bg-slate-100 px-4 py-1.5 text-center text-xs text-slate-600">
           Versão de teste: os dados ficam só neste navegador. Use o botão de sair para trocar de perfil.{' '}
           <button className="underline" onClick={async () => (await confirmar('Apagar tudo o que foi feito e voltar aos dados de exemplo?', { botao: 'Restaurar', perigo: true })) && restaurarExemplos()}>Restaurar exemplos</button>
         </div>

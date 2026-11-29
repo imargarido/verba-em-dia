@@ -56,7 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Aplica a cor da empresa em todo o app
   useEffect(() => {
-    document.documentElement.style.setProperty('--cor-marca', empresa?.cor_primaria || '#0f766e')
+    const cor = /^#[0-9a-f]{6}$/i.test(empresa?.cor_primaria || '') ? empresa!.cor_primaria : '#8db5f2'
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(cor.slice(i, i + 2), 16))
+    const raiz = document.documentElement.style
+    raiz.setProperty('--cor-marca', cor)
+    raiz.setProperty('--cor-sobre-marca', 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#0b0b0d' : '#ffffff')
   }, [empresa?.cor_primaria])
 
   const recarregar = useCallback(async () => { await carregarDados(sessao) }, [carregarDados, sessao])

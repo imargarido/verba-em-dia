@@ -10,7 +10,7 @@ import { confirmar } from '../../components/Confirmar'
 
 export function CaixaAcesso({ titulo, sub, children }: { titulo: string; sub?: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-teal-50 via-white to-slate-100 px-4 py-10">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[radial-gradient(ellipse_at_top,#1f2a3d_0%,#0b0b0d_60%)] px-4 py-10">
       <div className="mb-6"><LogoProduto /></div>
       <div className="cartao w-full max-w-sm p-6">
         <h1 className="text-xl font-bold">{titulo}</h1>
@@ -38,7 +38,7 @@ export default function Entrar() {
     <CaixaAcesso titulo="Entrar" sub="Prestação de contas de eventos, do adiantamento à aprovação.">
       {modoDemo && (
         <div className="mb-5 space-y-2">
-          <p className="rounded-lg bg-amber-50 p-2 text-xs text-amber-900">Versão de teste: os dados ficam só neste navegador. Escolha um perfil para entrar:</p>
+          <p className="rounded-lg border border-marca/30 bg-marca/10 p-2 text-xs text-slate-700">Versão de teste: os dados ficam só neste navegador. Escolha um perfil para entrar:</p>
           {CONTAS_DEMO.map((c) => (
             <button key={c.email} type="button" disabled={enviando} onClick={() => entrar(null, c.email)} className="w-full rounded-lg border border-slate-200 p-3 text-left hover:border-marca hover:bg-marca/5">
               <p className="text-sm font-semibold">{c.papel} <span className="font-normal text-slate-500">· {c.nome}</span></p>

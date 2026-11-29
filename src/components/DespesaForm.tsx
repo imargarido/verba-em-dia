@@ -144,7 +144,7 @@ export function DespesaForm({ aberto, onFechar, onSalvo, prestacaoId, categorias
           <div className="flex flex-wrap gap-2">
             {categorias.map((c) => (
               <button key={c.id} type="button" onClick={() => setF({ ...f, categoria_id: c.id })}
-                className={`rounded-full border px-3 py-1.5 text-sm ${f.categoria_id === c.id ? 'border-marca bg-marca text-white' : 'border-slate-300 bg-white text-slate-700'}`}>
+                className={`rounded-full border px-3 py-1.5 text-sm ${f.categoria_id === c.id ? 'border-marca bg-marca text-sobre-marca' : 'border-slate-300 bg-white text-slate-700'}`}>
                 {c.nome}
               </button>
             ))}
